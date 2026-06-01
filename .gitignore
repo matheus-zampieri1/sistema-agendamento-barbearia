@@ -1,0 +1,15 @@
+# Banco de dados local (SQLite)
+agendamentos.db
+
+# Ambientes virtuais do Python
+venv/
+.venv/
+env/
+
+# Arquivos temporários do Python
+__pycache__/
+*.pyc
+
+# Configurações de IDEs
+.vscode/
+.idea/

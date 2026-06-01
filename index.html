@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Agendamento</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <header class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-calendar-check"></i>
+                <h2>AgendaFacil</h2>
+            </div>
+            
+            <nav class="menu">
+                <a href="#" id="btn-novo-agendamento" class="active"><i class="fa-solid fa-clock"></i> Novo Agendamento</a>
+                <a href="#" id="btn-meus-horarios"><i class="fa-solid fa-list"></i> Meus Horários</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            
+            <div id="container-novo-agendamento">
+                <h1>Solicitar Novo Agendamento</h1>
+                <p class="subtitle">Escolha as opções abaixo para reservar o seu horário.</p>
+
+                <form class="booking-form">
+                    
+                    <section class="form-section">
+                        <h2><span class="step">1</span> Selecione o Serviço</h2>
+                        <div class="options-grid">
+                            <label class="option-card">
+                                <input type="radio" name="servico" value="corte" checked>
+                                <div class="card-content">
+                                    <i class="fa-solid fa-scissors"></i>
+                                    <h3>Corte de Cabelo</h3>
+                                    <p>30 min • R$ 45,00</p>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="servico" value="barba">
+                                <div class="card-content">
+                                    <i class="fa-solid fa-mustache"></i>
+                                    <h3>Barba Completa</h3>
+                                    <p>25 min • R$ 35,00</p>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="servico" value="combo">
+                                <div class="card-content">
+                                    <i class="fa-solid fa-sparkles"></i>
+                                    <h3>Combo Cabelo + Barba</h3>
+                                    <p>60 min • R$ 70,00</p>
+                                </div>
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="form-section">
+                        <h2><span class="step">2</span> Escolha o Profissional</h2>
+                        <div class="options-grid">
+                            <label class="option-card">
+                                <input type="radio" name="profissional" value="marcos" checked>
+                                <div class="card-content-horizontal">
+                                    <div class="mini-avatar">M</div>
+                                    <div>
+                                        <h3>Marcos Oliveira</h3>
+                                        <p>Especialista em Degradê</p>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="profissional" value="lucas">
+                                <div class="card-content-horizontal">
+                                    <div class="mini-avatar">L</div>
+                                    <div>
+                                        <h3>Lucas Souza</h3>
+                                        <p>Especialista em Visagismo</p>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="form-section">
+                        <h2><span class="step">3</span> Seus Dados</h2>
+                        <div class="user-fields">
+                            <div class="input-group">
+                                <label for="client_name">Nome Completo:</label>
+                                <input type="text" id="client_name" name="nome_cliente" placeholder="Digite seu nome" required>
+                            </div>
+                            <div class="input-group" style="margin-top: 1rem;">
+                                <label for="client_phone">Telefone / WhatsApp:</label>
+                                <input type="tel" id="client_phone" name="telefone_cliente" placeholder="(11) 99999-9999" required>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="form-section">
+                        <h2><span class="step">4</span> Data e Horário Disponíveis</h2>
+                        <div class="datetime-container">
+                            <div class="date-picker">
+                                <label for="date">Escolha o dia:</label>
+                                <input type="date" id="date" name="data_agendamento" required>
+                            </div>
+                            
+                            <div class="time-picker">
+                                <p>Horários livres para este dia:</p>
+                                <div class="time-grid">
+                                    <label class="time-slot">
+                                        <input type="radio" name="horario" value="09:00">
+                                        <span>09:00</span>
+                                    </label>
+                                    <label class="time-slot">
+                                        <input type="radio" name="horario" value="10:00">
+                                        <span>10:00</span>
+                                    </label>
+                                    <label class="time-slot">
+                                        <input type="radio" name="horario" value="11:00">
+                                        <span>11:00</span>
+                                    </label>
+                                    <label class="time-slot">
+                                        <input type="radio" name="horario" value="14:00">
+                                        <span>14:00</span>
+                                    </label>
+                                    <label class="time-slot">
+                                        <input type="radio" name="horario" value="15:00">
+                                        <span>15:00</span>
+                                    </label>
+                                    <label class="time-slot">
+                                        <input type="radio" name="horario" value="16:00">
+                                        <span>16:00</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <button type="submit" class="btn-submit">Finalizar Agendamento</button>
+                </form>
+            </div>
+
+            <div id="secao-meus-horarios" style="display: none;">
+                <h1>Meus Horários Marcados</h1>
+                <p class="subtitle">Confira abaixo os horários que você reservou no nosso sistema.</p>
+                
+                <section class="form-section">
+                    <div style="overflow-x: auto;">
+                        <table class="appointments-table">
+                            <thead>
+                                <tr>
+                                    <th>Serviço</th>
+                                    <th>Profissional</th>
+                                    <th>Data</th>
+                                    <th>Horário</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lista-horarios-cliente">
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

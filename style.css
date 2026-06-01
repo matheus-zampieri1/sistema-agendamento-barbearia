@@ -1,0 +1,394 @@
+/* ==========================================================================
+   1. VARIÁVEIS GLOBAIS E RESET DE ESTILOS
+   ========================================================================== */
+
+:root {
+    /* Paleta de cores do sistema baseada em variáveis CSS */
+    --bg-primary: #f4f6f9;      /* Fundo geral da aplicação */
+    --bg-sidebar: #1e293b;      /* Fundo escuro da barra lateral */
+    --text-main: #334155;       /* Texto principal (cinza escuro) */
+    --text-muted: #64748b;      /* Texto secundário/atenuado (cinza médio) */
+    --accent: #6366f1;          /* Cor de destaque do sistema (Índigo) */
+    --accent-hover: #4f46e5;    /* Cor de destaque ao passar o mouse */
+    --white: #ffffff;           /* Fundo de cards e caixas brancas */
+    --border-color: #e2e8f0;    /* Bordas sutis de separação */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Garante que padding/bordas não alterem o tamanho final dos elementos */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+}
+
+/* Layout em Grid estrutural: Separa a Sidebar do Bloco de Conteúdo */
+.container {
+    display: grid;
+    grid-template-columns: 280px 1fr; /* Sidebar com tamanho fixo e conteúdo ocupa o resto */
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   2. ESTILIZAÇÃO DA BARRA LATERAL (SIDEBAR)
+   ========================================================================== */
+
+.sidebar {
+    background-color: var(--bg-sidebar);
+    color: var(--white);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+/* Área do Logotipo superior */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--accent);
+}
+
+.logo h2 {
+    color: var(--white);
+    font-size: 1.5rem;
+}
+
+/* Card identificador de perfil do usuário */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.05); /* Fundo branco com 5% de opacidade */
+    padding: 1rem;
+    border-radius: 12px;
+}
+
+/* Elemento visual do Avatar circular */
+.avatar, .mini-avatar {
+    width: 45px;
+    height: 45px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.user-info h3 {
+    font-size: 1rem;
+}
+
+.user-info p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Links de navegação do menu */
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.menu a {
+    color: #94a3b8;
+    text-decoration: none;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.3s ease; /* Transição suave de cor ao interagir */
+}
+
+/* Estado de foco ou item atualmente visualizado */
+.menu a:hover, .menu a.active {
+    background-color: var(--accent);
+    color: var(--white);
+}
+
+/* ==========================================================================
+   3. ÁREA DE CONTEÚDO PRINCIPAL (MAIN CONTENT) E CARDS
+   ========================================================================== */
+
+.main-content {
+    padding: 3rem;
+    overflow-y: auto; /* Permite rolagem vertical apenas no conteúdo central */
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+}
+
+/* Seções brancas agrupadoras do formulário */
+.form-section {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.form-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Círculo indicador do número do passo (ex: 1, 2, 3) */
+.step {
+    background-color: var(--bg-primary);
+    color: var(--accent);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* Grid responsivo para alinhar os cards lado a lado */
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+}
+
+/* TÉCNICA DESIGN: Oculta o input radio padrão e estiliza o card ao redor */
+.option-card input[type="radio"] {
+    display: none;
+}
+
+.card-content {
+    border: 2px solid var(--border-color);
+    padding: 1.5rem;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.card-content i {
+    font-size: 1.75rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+.card-content h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+}
+
+.card-content p {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+/* Card alternativo horizontal (usado na escolha de profissionais) */
+.card-content-horizontal {
+    border: 2px solid var(--border-color);
+    padding: 1.25rem;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.2s ease;
+}
+
+/* INTERAÇÃO DINÂMICA: Altera a cor do card quando o input escondido dele for checado */
+.option-card input[type="radio"]:checked + .card-content,
+.option-card input[type="radio"]:checked + .card-content-horizontal {
+    border-color: var(--accent);
+    background-color: rgba(99, 102, 241, 0.05);
+}
+
+/* ==========================================================================
+   4. COMPONENTES DE DATA, HORA E BOTÕES
+   ========================================================================== */
+
+.datetime-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3rem;
+}
+
+/* Input nativo de calendário */
+.date-picker input {
+    margin-top: 0.5rem;
+    display: block;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    color: var(--text-main);
+    outline: none;
+}
+
+.date-picker input:focus {
+    border-color: var(--accent);
+}
+
+.time-picker p {
+    margin-bottom: 0.5rem;
+}
+
+/* Alinhamento estrito em 3 colunas para os botões de horário */
+.time-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    gap: 0.75rem;
+}
+
+/* Oculta o rádio interno e estiliza a tag span interna */
+.time-slot input {
+    display: none;
+}
+
+.time-slot span {
+    display: block;
+    padding: 0.75rem;
+    background-color: var(--bg-primary);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+/* Altera a cor da bolinha/pílula de horário ao clicar */
+.time-slot input:checked + span {
+    background-color: var(--accent);
+    color: var(--white);
+}
+
+/* Botão de Envio Central do Formulário (Call To Action) */
+.btn-submit {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 2rem auto 0 auto;
+    padding: 1rem;
+    background-color: var(--accent);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: var(--accent-hover);
+}
+
+/* Inputs gerais agrupados (Nome do cliente, telefone, etc.) */
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    color: var(--text-main);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+    border-color: var(--accent);
+}
+
+/* ==========================================================================
+   5. ESTILIZAÇÃO DA TABELA DO DASHBOARD (MEUS HORÁRIOS)
+   ========================================================================== */
+
+.appointments-table {
+    width: 100%;
+    border-collapse: collapse; /* Mescla as bordas duplicadas das células */
+    text-align: left;
+}
+
+.appointments-table th {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    padding: 1rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.appointments-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+
+/* Leve efeito zebrado/destaque ao passar o mouse na linha da tabela */
+.appointments-table tr:hover {
+    background-color: rgba(99, 102, 241, 0.02);
+}
+
+/* Botão vermelho de ação para cancelamento de agendamentos */
+.btn-delete {
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background-color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.btn-delete:hover {
+    background-color: #dc2626;
+}
+
+/* ==========================================================================
+   6. REGRAS DE RESPONSIVIDADE (MEDIA QUERIES)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    /* Transforma a estrutura grid em blocos empilhados verticalmente */
+    .container {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Esconde a barra lateral em telas pequenas para economizar área útil */
+    .sidebar {
+        display: none;
+    }
+    
+    .main-content {
+        padding: 1.5rem;
+    }
+}

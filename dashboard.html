@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Profissional - AgendaFacil</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-scissors"></i>
+                <h2>Dashboard</h2>
+            </div>
+            <div class="user-profile">
+                <div class="avatar">MO</div>
+                <div class="user-info">
+                    <h3>Marcos (Barbeiro)</h3>
+                    <p>Administrador</p>
+                </div>
+            </div>
+            <nav class="menu">
+                <a href="#" class="active"><i class="fa-solid fa-calendar-days"></i> Agenda do Dia</a>
+                <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Ver Tela do Cliente</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <h1>Agenda de Atendimentos</h1>
+            <p class="subtitle">Gerencie os horários marcados pelos seus clientes abaixo.</p>
+
+            <section class="form-section">
+                <h2><i class="fa-solid fa-list-check" style="color: var(--accent);"></i> Próximos Clientes</h2>
+                
+                <div style="overflow-x: auto; margin-top: 1.5rem;">
+                    <table class="appointments-table">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Telefone</th>
+                                <th>Serviço</th>
+                                <th>Data</th>
+                                <th>Horário</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-agendamentos">
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                                    <i class="fa-solid fa-spinner fa-spin"></i> Carregando agendamentos...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="dashboard.js" defer></script>
+</body>
+</html>
